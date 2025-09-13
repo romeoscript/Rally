@@ -1,0 +1,208 @@
+{
+  "en": { 
+    "meta": {
+      "title": "Rally's $20 Choice Storytelling Contest",
+      "description": "Win a share of $500 and 2000 RPT by telling the dumbest thing you ever wasted $20 on.",
+      "ogImage": "/images/contest/og.png",
+      "canonical": "https://rallypointtoken.com/storytelling-contest",
+      "jsonLd": {
+        "name": "Rally $20 Storytelling Contest",
+        "startDate": "2025-09-01",
+        "endDate": "2025-09-19",
+        "locationName": "Online",
+        "organizerName": "Rally"
+      }
+    },
+    "hero": {
+      "badge": "Community Contest",
+      "title": "The $20 Choice.",
+      "subtitle": "What's the dumbest $20 you ever wasted? Make the $20 Choice and win $500 + 2000 RPT.",
+      "ctaSignIn": "Sign in to enter",
+      "ctaDashboard": "Enter in your dashboard",
+      "ctaRules": "Read rules",
+      "imageAlt": "Illustration of the $20 storytelling contest"
+    },
+    "how": {
+      "title": "How it works",
+      "steps": [
+        {
+          "title": "Create your account",
+          "desc": "Sign up for a Rallypoint account."
+        },
+        {
+          "title": "Follow & Join",
+          "desc": "Follow us on X/Twitter and join our Telegram community."
+        },
+        {
+          "title": "Retweet the announcement",
+          "desc": "Retweet our contest post so more people can read powerful stories."
+        },
+        {
+          "title": "Submit in your dashboard",
+          "desc": "Go to your dashboard → Storytelling Contest and send your story."
+        }
+      ],
+      "links": {
+        "twitterUrl": "https://x.com/rallybt",
+        "telegramUrl": "https://t.me/rallyenglish",
+        "announcementUrl": "https://x.com/YourHandle/status/1234567890"
+      }
+    },
+    "rules": {
+      "title": "Eligibility & Rules",
+      "bullets": [
+        "One entry per person.",
+        "Your story must be original and true.",
+        "Keep it respectful: no hate or harassment.",
+        "Written entries: 100–2,000 words. Video, meme, or animation entries are also accepted.",
+        "Finalists must follow @rallybt on X/Twitter, join our Telegram, and retweet the announcement.",
+        "Disposable or throwaway emails are not allowed.",
+        "By entering, you grant Rally the right to feature your story with attribution."
+      ]
+    },
+    "timeline": {
+      "title": "Timeline",
+      "rows": [
+        { "label": "Opens", "dateIso": "2025-09-01" },
+        { "label": "Deadline", "dateIso": "2025-09-19" },
+        { "label": "Finalists announced", "dateIso": "2025-09-26" },
+        { "label": "Winners announced", "dateIso": "2025-09-27" }
+      ]
+    },
+    "prizes": {
+      "title": "Prizes & Judging",
+      "tiers": [
+        { "name": "1st Place", "value": "250 USDT + 1000 RPT" },
+        { "name": "2nd Place", "value": "150 USDT + 700 RPT" },
+        { "name": "3rd Place", "value": "100 USDT + 300 RPT" }
+      ],
+      "criteriaTitle": "Judging criteria",
+      "criteria": [
+        "Impact — how strongly the story connects to the $20 theme",
+        "Authenticity — must be true and personal",
+        "Clarity — easy to follow and engaging"
+      ]
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "items": [
+        { 
+          "q": "How do I enter?", 
+          "a": "Sign in, then go to your dashboard → Storytelling Contest." 
+        },
+        { 
+          "q": "Can I edit my story after submitting?", 
+          "a": "Yes, you can edit or replace your entry until the deadline." 
+        },
+        { 
+          "q": "What formats are accepted?", 
+          "a": "You can submit written stories (100–2,000 words), or creative formats like videos, memes, or animations." 
+        },
+        { 
+          "q": "Is it free to enter?", 
+          "a": "Yes. Entry is free — no RPT purchase is required." 
+        },
+        { 
+          "q": "Will you verify my social actions?", 
+          "a": "Yes. We manually verify follows, retweets, and community joins for all finalists." 
+        },
+        { 
+          "q": "What languages are accepted?", 
+          "a": "We accept English, French, Swahili, and Amharic submissions." 
+        },
+        { 
+          "q": "Who owns my story?", 
+          "a": "You do. You grant Rally a license to feature it with attribution if you win or are selected." 
+        },
+        { 
+          "q": "What if my story is sensitive?", 
+          "a": "We respect your privacy and will confirm with you before featuring sensitive stories." 
+        },
+        { 
+          "q": "When is the deadline?", 
+          "a": "Entries close September 19, 23:59 UTC." 
+        },
+        { 
+          "q": "When will winners be announced?", 
+          "a": "Winners will be contacted directly and announced publicly on Rally's channels." 
+        },
+        { 
+          "q": "How are prizes paid?", 
+          "a": "Prizes are paid in USDT plus RPT tokens from the community allocation (not dollar-pegged). 1st place receives 250 USDT + 1000 RPT, 2nd place 150 USDT + 700 RPT, and 3rd place 100 USDT + 300 RPT." 
+        },
+        { 
+          "q": "What happens to my story if I don't win?", 
+          "a": "All stories remain private unless you win or are chosen for special featuring." 
+        },
+        { 
+          "q": "Can I withdraw my entry?", 
+          "a": "Yes, you can withdraw at any time before the deadline." 
+        },
+        { 
+          "q": "How will my story be judged?", 
+          "a": "Judging is based on impact, authenticity, and clarity — not follower count or likes." 
+        }
+      ]
+    },
+    "share": {
+      "title": "Share this contest",
+      "subtitle": "Help Rally spread the word and bring more stories to light.",
+      "shareTwitter": "Share on X / Twitter",
+      "shareTelegram": "Share on Telegram",
+      "copyLink": "Copy contest link",
+      "linkCopied": "Contest link copied!",
+      "twitterText": "Check out the Rally storytelling contest by @rallybt. Enter for a chance to win and be featured. Details: https://rallypointtoken.com/storytelling-contest",
+      "telegramText": "Join the Rally storytelling contest. Share your story for a chance to win and be featured. Details: https://rallypointtoken.com/storytelling-contest" 
+    }
+  },
+  "fr": {
+    "meta": {
+      "title": "Concours de récits Rally – Le choix à 20 $",
+      "description": "Gagnez une part des 500 $ et 2 000 RPT en racontant la dépense la plus insensée de 20 $ que vous ayez faite.",
+      "ogImage": "/images/contest/og-fr.png",
+      "canonical": "https://rallypointtoken.com/storytelling-contest",
+      "jsonLd": {
+        "name": "Concours de récits Rally 20 $",
+        "startDate": "2025-09-01",
+        "endDate": "2025-09-19",
+        "locationName": "En ligne",
+        "organizerName": "Rally"
+      }
+    },
+    "hero": {
+      "badge": "Concours communautaire",
+      "title": "Le choix à 20 $",
+      "subtitle": "Quelle est la dépense la plus insensée que vous ayez faite avec 20 $ ? Faites le choix à 20 $ et gagnez 500 $ + 2 000 RPT.",
+      "ctaSignIn": "Connectez-vous pour participer",
+      "ctaDashboard": "Participez depuis votre tableau de bord",
+      "ctaRules": "Lire le règlement",
+      "imageAlt": "Illustration du concours de récits à 20 $"
+    },
+    "how": {
+      "title": "Comment participer",
+      "steps": [
+        {
+          "title": "Créez votre compte",
+          "desc": "Inscrivez-vous pour ouvrir un compte Rally."
+        },
+        {
+          "title": "Suivez & rejoignez",
+          "desc": "Suivez-nous sur X/Twitter et rejoignez notre communauté Telegram."
+        },
+        {
+          "title": "Retweetez l'annonce",
+          "desc": "Retweetez notre publication pour que davantage de personnes découvrent ces histoires."
+        },
+        {
+          "title": "Soumettez via le tableau de bord",
+          "desc": "Accédez à votre tableau de bord → Concours de récits et envoyez votre histoire."
+        }
+      ],
+      "links": {
+        "twitterUrl": "https://x.com/rallybt",
+        "telegramUrl": "https://t.me/rallyenglish",
+        "announcementUrl": "https://x.com/YourHandle/status/1234567890"
+      }
+    }
+  }
+}

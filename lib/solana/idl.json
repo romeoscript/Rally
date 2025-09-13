@@ -1,0 +1,2785 @@
+{
+  "address": "66ERK8YFS1WFuVnr3WgoGWVUvfQ4qWXy1GVcF3TiExtC",
+  "metadata": {
+    "name": "rallypoint",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "claim_tokens",
+      "discriminator": [
+        108,
+        216,
+        210,
+        231,
+        0,
+        212,
+        42,
+        64
+      ],
+      "accounts": [
+        {
+          "name": "global_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  108,
+                  111,
+                  98,
+                  97,
+                  108,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "participant",
+          "docs": [
+            "The participant claiming their tokens"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  105,
+                  99,
+                  105,
+                  112,
+                  97,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "participant.wallet",
+                "account": "Participant"
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyer",
+          "docs": [
+            "The buyer/claimer"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "The mint of the tokens being claimed"
+          ]
+        },
+        {
+          "name": "buyer_token_account",
+          "docs": [
+            "The buyer's token account to receive the claimed tokens"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "buyer"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "program_authority",
+          "docs": [
+            "The program's authority PDA that holds the tokens"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program_token_account",
+          "docs": [
+            "The program's token account holding the tokens to distribute"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "program_authority"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim_vested_tokens",
+      "discriminator": [
+        165,
+        219,
+        11,
+        0,
+        187,
+        52,
+        142,
+        199
+      ],
+      "accounts": [
+        {
+          "name": "vesting_schedule",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "beneficiary_token_account",
+          "writable": true
+        },
+        {
+          "name": "beneficiary",
+          "signer": true,
+          "relations": [
+            "vesting_schedule"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_vesting_schedule",
+      "discriminator": [
+        195,
+        30,
+        184,
+        253,
+        77,
+        154,
+        187,
+        66
+      ],
+      "accounts": [
+        {
+          "name": "vesting_schedule",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  115,
+                  116,
+                  105,
+                  110,
+                  103,
+                  45,
+                  115,
+                  99,
+                  104,
+                  101,
+                  100,
+                  117,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "beneficiary"
+              }
+            ]
+          }
+        },
+        {
+          "name": "global_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  108,
+                  111,
+                  98,
+                  97,
+                  108,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "multisig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  117,
+                  108,
+                  116,
+                  105,
+                  115,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "beneficiary"
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "beneficiary",
+          "type": "pubkey"
+        },
+        {
+          "name": "total_amount",
+          "type": "u64"
+        },
+        {
+          "name": "cliff_minutes",
+          "type": "u16"
+        },
+        {
+          "name": "vesting_hours",
+          "type": "u8"
+        },
+        {
+          "name": "schedule_type",
+          "type": {
+            "defined": {
+              "name": "VestingType"
+            }
+          }
+        },
+        {
+          "name": "signatures",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "global_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  108,
+                  111,
+                  98,
+                  97,
+                  108,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "multisig",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  117,
+                  108,
+                  116,
+                  105,
+                  115,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_config_phase_1",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_config_phase_2",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_config_phase_3",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true
+        },
+        {
+          "name": "program_authority",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "multisig_owners",
+          "type": {
+            "vec": "pubkey"
+          }
+        },
+        {
+          "name": "threshold",
+          "type": "u8"
+        },
+        {
+          "name": "available_tokens",
+          "type": {
+            "array": [
+              "pubkey",
+              2
+            ]
+          }
+        },
+        {
+          "name": "pyth_price_key",
+          "type": "pubkey"
+        },
+        {
+          "name": "treasury_wallet",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "pause_sale",
+      "discriminator": [
+        120,
+        107,
+        163,
+        108,
+        19,
+        201,
+        121,
+        223
+      ],
+      "accounts": [
+        {
+          "name": "global_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  108,
+                  111,
+                  98,
+                  97,
+                  108,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "multisig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  117,
+                  108,
+                  116,
+                  105,
+                  115,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "purchase_tokens_with_sol",
+      "discriminator": [
+        201,
+        116,
+        194,
+        155,
+        196,
+        234,
+        179,
+        122
+      ],
+      "accounts": [
+        {
+          "name": "sale_config_phase_1",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_config_phase_2",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_config_phase_3",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "global_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  108,
+                  111,
+                  98,
+                  97,
+                  108,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "treasury_wallet",
+          "writable": true
+        },
+        {
+          "name": "price_update",
+          "docs": [
+            "Pyth price update account for SOL/USD"
+          ]
+        },
+        {
+          "name": "participant",
+          "docs": [
+            "Participant account to track wallet contributions"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  105,
+                  99,
+                  105,
+                  112,
+                  97,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "phase",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "purchase_tokens_with_token",
+      "discriminator": [
+        32,
+        154,
+        121,
+        19,
+        109,
+        192,
+        208,
+        250
+      ],
+      "accounts": [
+        {
+          "name": "sale_config_phase_1",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_config_phase_2",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_config_phase_3",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "relations": [
+            "buyer_token_account",
+            "treasury_wallet"
+          ]
+        },
+        {
+          "name": "buyer_token_account",
+          "writable": true
+        },
+        {
+          "name": "treasury_wallet",
+          "writable": true
+        },
+        {
+          "name": "global_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  108,
+                  111,
+                  98,
+                  97,
+                  108,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "program_authority",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "participant",
+          "docs": [
+            "Participant account to track wallet contributions"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  105,
+                  99,
+                  105,
+                  112,
+                  97,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "phase",
+          "type": "u8"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "pay_option",
+          "type": {
+            "defined": {
+              "name": "PayOption"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_sale_phase",
+      "discriminator": [
+        173,
+        143,
+        183,
+        221,
+        215,
+        168,
+        246,
+        61
+      ],
+      "accounts": [
+        {
+          "name": "sale_config_phase_1",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_config_phase_2",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sale_config_phase_3",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  97,
+                  108,
+                  101,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "const",
+                "value": [
+                  3
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "global_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  108,
+                  111,
+                  98,
+                  97,
+                  108,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "multisig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  117,
+                  108,
+                  116,
+                  105,
+                  115,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "phase",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "treasury_transfer",
+      "discriminator": [
+        221,
+        252,
+        47,
+        32,
+        243,
+        89,
+        84,
+        131
+      ],
+      "accounts": [
+        {
+          "name": "global_state"
+        },
+        {
+          "name": "multisig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  117,
+                  108,
+                  116,
+                  105,
+                  115,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "program_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "treasury_account",
+          "writable": true
+        },
+        {
+          "name": "recipient_account",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "global_state"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "purpose",
+          "type": "string"
+        },
+        {
+          "name": "signers",
+          "type": {
+            "vec": "pubkey"
+          }
+        }
+      ]
+    },
+    {
+      "name": "unpause_sale",
+      "discriminator": [
+        99,
+        124,
+        44,
+        17,
+        154,
+        84,
+        167,
+        103
+      ],
+      "accounts": [
+        {
+          "name": "global_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  108,
+                  111,
+                  98,
+                  97,
+                  108,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "multisig",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  117,
+                  108,
+                  116,
+                  105,
+                  115,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "GlobalState",
+      "discriminator": [
+        163,
+        46,
+        74,
+        168,
+        216,
+        123,
+        133,
+        98
+      ]
+    },
+    {
+      "name": "Multisig",
+      "discriminator": [
+        224,
+        116,
+        121,
+        186,
+        68,
+        161,
+        79,
+        236
+      ]
+    },
+    {
+      "name": "Participant",
+      "discriminator": [
+        32,
+        142,
+        108,
+        79,
+        247,
+        179,
+        54,
+        6
+      ]
+    },
+    {
+      "name": "PriceUpdateV2",
+      "discriminator": [
+        34,
+        241,
+        35,
+        99,
+        157,
+        126,
+        244,
+        205
+      ]
+    },
+    {
+      "name": "SaleConfig",
+      "discriminator": [
+        86,
+        47,
+        71,
+        156,
+        87,
+        152,
+        149,
+        246
+      ]
+    },
+    {
+      "name": "VestingSchedule",
+      "discriminator": [
+        130,
+        200,
+        173,
+        148,
+        39,
+        75,
+        243,
+        147
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "InitializeEvent",
+      "discriminator": [
+        206,
+        175,
+        169,
+        208,
+        241,
+        210,
+        35,
+        221
+      ]
+    },
+    {
+      "name": "PurchaseEvent",
+      "discriminator": [
+        229,
+        118,
+        246,
+        164,
+        59,
+        65,
+        116,
+        254
+      ]
+    },
+    {
+      "name": "SaleEndedEvent",
+      "discriminator": [
+        214,
+        45,
+        104,
+        156,
+        204,
+        165,
+        113,
+        18
+      ]
+    },
+    {
+      "name": "SalePhaseConfiguredEvent",
+      "discriminator": [
+        201,
+        43,
+        116,
+        195,
+        194,
+        214,
+        162,
+        88
+      ]
+    },
+    {
+      "name": "TokenClaimedEvent",
+      "discriminator": [
+        125,
+        110,
+        65,
+        37,
+        231,
+        49,
+        204,
+        99
+      ]
+    },
+    {
+      "name": "TreasuryTransferEvent",
+      "discriminator": [
+        167,
+        138,
+        111,
+        204,
+        227,
+        217,
+        76,
+        225
+      ]
+    },
+    {
+      "name": "VestingDistributionEvent",
+      "discriminator": [
+        156,
+        4,
+        58,
+        140,
+        121,
+        161,
+        157,
+        28
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidBump",
+      "msg": "Invalid bump seed"
+    },
+    {
+      "code": 6001,
+      "name": "TooManyOwners",
+      "msg": "Too many multisig owners"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidThreshold",
+      "msg": "Invalid multisig threshold"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidSalePhase",
+      "msg": "Invalid sale phase"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidPrice",
+      "msg": "Invalid token prices"
+    },
+    {
+      "code": 6005,
+      "name": "PhaseMismatch",
+      "msg": "Phase mismatch"
+    },
+    {
+      "code": 6006,
+      "name": "SaleNotActive",
+      "msg": "Sale not active"
+    },
+    {
+      "code": 6007,
+      "name": "SaleTargetReached",
+      "msg": "Sale target reached"
+    },
+    {
+      "code": 6008,
+      "name": "ContributionLimitExceeded",
+      "msg": "Contribution limit exceeded"
+    },
+    {
+      "code": 6009,
+      "name": "InsufficientPayment",
+      "msg": "Insufficient payment"
+    },
+    {
+      "code": 6010,
+      "name": "TokensStillLocked",
+      "msg": "Tokens still locked"
+    },
+    {
+      "code": 6011,
+      "name": "NoVestedTokens",
+      "msg": "No vested tokens"
+    },
+    {
+      "code": 6012,
+      "name": "UnauthorizedRecipient",
+      "msg": "Unauthorized recipient"
+    },
+    {
+      "code": 6013,
+      "name": "UnauthorizedClaimer",
+      "msg": "Unauthorized claimer"
+    },
+    {
+      "code": 6014,
+      "name": "UnauthorizedBeneficiary",
+      "msg": "Unauthorized beneficiary"
+    },
+    {
+      "code": 6015,
+      "name": "PlatformNotLaunched",
+      "msg": "Platform not launched"
+    },
+    {
+      "code": 6016,
+      "name": "InvalidMint",
+      "msg": "Invalid mint token"
+    },
+    {
+      "code": 6017,
+      "name": "Unauthorized",
+      "msg": "Unauthorized access"
+    },
+    {
+      "code": 6018,
+      "name": "SaleTerminated",
+      "msg": "Token sale terminated"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidAllocation",
+      "msg": "Invalid allocation"
+    },
+    {
+      "code": 6020,
+      "name": "ExceedsPhaseAllocation",
+      "msg": "Exceeds phase allocation"
+    },
+    {
+      "code": 6021,
+      "name": "ExceedsPresaleAllocation",
+      "msg": "Exceeds presale allocation"
+    },
+    {
+      "code": 6022,
+      "name": "PurchaseTooLarge",
+      "msg": "Purchase too large"
+    },
+    {
+      "code": 6023,
+      "name": "SaleStillActive",
+      "msg": "Sale still active"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidPythAccount",
+      "msg": "Invalid Pyth price account"
+    },
+    {
+      "code": 6025,
+      "name": "InvalidPythPrice",
+      "msg": "Invalid Pyth price"
+    },
+    {
+      "code": 6026,
+      "name": "InsufficientSignatures",
+      "msg": "Insufficient signatures"
+    },
+    {
+      "code": 6027,
+      "name": "InvalidTargetRaise",
+      "msg": "Invalid target raise"
+    },
+    {
+      "code": 6028,
+      "name": "PythPriceFeedError",
+      "msg": "Failed to load Pyth price feed"
+    },
+    {
+      "code": 6029,
+      "name": "DistributionPeriodEnded",
+      "msg": "Distribution period has ended"
+    },
+    {
+      "code": 6030,
+      "name": "InvalidAccountCount",
+      "msg": "Invalid account count for batch processing"
+    },
+    {
+      "code": 6031,
+      "name": "VestingAlreadyInitialized",
+      "msg": "Vesting schedule already initialized"
+    },
+    {
+      "code": 6032,
+      "name": "LockupPeriodActive",
+      "msg": "Lockup period not completed"
+    },
+    {
+      "code": 6033,
+      "name": "InvalidVestingParams",
+      "msg": "Invalid vesting schedule parameters"
+    },
+    {
+      "code": 6034,
+      "name": "TokenTransferFailed",
+      "msg": "Token transfer failed"
+    },
+    {
+      "code": 6035,
+      "name": "InsufficientTokenBalance",
+      "msg": "Insufficient token balance"
+    },
+    {
+      "code": 6036,
+      "name": "InvalidBeneficiaryAccount",
+      "msg": "Invalid beneficiary account"
+    },
+    {
+      "code": 6037,
+      "name": "InvalidTokenAccount",
+      "msg": "Invalid token account"
+    },
+    {
+      "code": 6038,
+      "name": "InvalidParticipantData",
+      "msg": "Invalid participant data"
+    },
+    {
+      "code": 6039,
+      "name": "InvalidVestingData",
+      "msg": "Invalid vesting schedule data"
+    },
+    {
+      "code": 6040,
+      "name": "AccountAlreadyInitialized",
+      "msg": "Account is already initialized"
+    },
+    {
+      "code": 6041,
+      "name": "BatchSizeExceedsLimit",
+      "msg": "Batch size exceeds limit"
+    },
+    {
+      "code": 6042,
+      "name": "DistributionNotStarted",
+      "msg": "Distribution not started"
+    },
+    {
+      "code": 6043,
+      "name": "DistributionNotWithinPeriod",
+      "msg": "Distribution not within period"
+    },
+    {
+      "code": 6044,
+      "name": "TooManyBeneficiaries",
+      "msg": "Too many beneficiaries"
+    },
+    {
+      "code": 6045,
+      "name": "DuplicateBeneficiary",
+      "msg": "Duplicate beneficiary"
+    },
+    {
+      "code": 6046,
+      "name": "InvalidCliffDuration",
+      "msg": "Invalid cliff duration"
+    },
+    {
+      "code": 6047,
+      "name": "InvalidVestingDuration",
+      "msg": "Invalid vesting schedule duration"
+    },
+    {
+      "code": 6048,
+      "name": "BeneficiaryKeyMismatch",
+      "msg": "Beneficiary key mismatch"
+    },
+    {
+      "code": 6049,
+      "name": "Overflow",
+      "msg": "Overflow"
+    },
+    {
+      "code": 6050,
+      "name": "InvalidSignature",
+      "msg": "Invalid signature"
+    },
+    {
+      "code": 6051,
+      "name": "OperationsPaused",
+      "msg": "Operations are paused"
+    },
+    {
+      "code": 6052,
+      "name": "ExceedsMaxContribution",
+      "msg": "Purchase exceeds maximum contribution limit"
+    },
+    {
+      "code": 6053,
+      "name": "BelowMinimumThreshold",
+      "msg": "Purchase below minimum threshold"
+    },
+    {
+      "code": 6054,
+      "name": "SaleNotEnded",
+      "msg": "Sale has not ended yet"
+    },
+    {
+      "code": 6055,
+      "name": "DistributionWindowExpired",
+      "msg": "Distribution window has expired"
+    },
+    {
+      "code": 6056,
+      "name": "NoTokensToClaim",
+      "msg": "No tokens available to claim"
+    },
+    {
+      "code": 6057,
+      "name": "InsufficientTokens",
+      "msg": "Insufficient tokens in program account"
+    },
+    {
+      "code": 6058,
+      "name": "InvalidBeneficiary",
+      "msg": "Invalid beneficiary"
+    },
+    {
+      "code": 6059,
+      "name": "PhaseNotStarted",
+      "msg": "Phase not started"
+    },
+    {
+      "code": 6060,
+      "name": "PhaseNotCompleted",
+      "msg": "Phase not completed"
+    }
+  ],
+  "types": [
+    {
+      "name": "GlobalState",
+      "docs": [
+        "Main global state account storing presale configuration and statistics"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "docs": [
+              "Authority that can update the global state"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "docs": [
+              "Mint address of the token being sold"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "authority_bump",
+            "docs": [
+              "Bump seed for authority PDA"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "treasury_wallet",
+            "docs": [
+              "Treasury wallet address for receiving all payments"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "total_supply",
+            "docs": [
+              "Total token supply (9 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "presale_allocation",
+            "docs": [
+              "Total presale allocation (9 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "current_sale_phase",
+            "docs": [
+              "Current active sale phase (1-3)"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "total_raised",
+            "docs": [
+              "Total raised in native tokens"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_raised_usd",
+            "docs": [
+              "Total raised in USD (6 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_sale_target",
+            "docs": [
+              "Total sale target in USD (6 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "is_platform_launched",
+            "docs": [
+              "Flag indicating if platform is launched"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "creation_timestamp",
+            "docs": [
+              "Timestamp when presale was created"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "sale_termination_timestamp",
+            "docs": [
+              "Timestamp when presale will end"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "sale_ended_timestamp",
+            "docs": [
+              "Timestamp when sale actually ended"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "treasury_lock_end_timestamp",
+            "docs": [
+              "Timestamp when treasury lock ends"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "token_decimals",
+            "docs": [
+              "Decimals of the token being sold"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "is_audit_completed",
+            "docs": [
+              "Flag indicating if audit is completed"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "pyth_price_key",
+            "docs": [
+              "Pyth price feed key for native token"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "distribution_started",
+            "docs": [
+              "Flag indicating if distribution has started"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "distribution_end_timestamp",
+            "docs": [
+              "Timestamp when distribution window ends (14 days after sale ends)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "total_sold_tokens",
+            "docs": [
+              "Total sold tokens"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "is_paused",
+            "docs": [
+              "Flag indicating if operations are paused"
+            ],
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "total_supply",
+            "type": "u64"
+          },
+          {
+            "name": "presale_allocation",
+            "type": "u64"
+          },
+          {
+            "name": "multisig",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Multisig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owners",
+            "type": {
+              "vec": "pubkey"
+            }
+          },
+          {
+            "name": "threshold",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Participant",
+      "docs": [
+        "Participant account to track individual wallet contributions"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "docs": [
+              "The wallet address of the participant"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "total_contributed_usd",
+            "docs": [
+              "Total USD value contributed across all phases (6 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_tokens_purchased",
+            "docs": [
+              "Total tokens purchased across all phases (9 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_tokens_claimed",
+            "docs": [
+              "Total tokens claimed by the participant (9 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "first_claim_timestamp",
+            "docs": [
+              "Timestamp when tokens were first claimed"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "last_claim_timestamp",
+            "docs": [
+              "Timestamp when tokens were last claimed"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "claim_count",
+            "docs": [
+              "Number of claims made"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "is_fully_claimed",
+            "docs": [
+              "Flag indicating if all tokens have been claimed"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "first_purchase_timestamp",
+            "docs": [
+              "Timestamp of first purchase"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "last_purchase_timestamp",
+            "docs": [
+              "Timestamp of last purchase"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "purchase_count",
+            "docs": [
+              "Number of purchases made"
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Bump seed for the PDA"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PayOption",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Usdc"
+          },
+          {
+            "name": "Usdt"
+          },
+          {
+            "name": "Sol"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PriceFeedMessage",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "feed_id",
+            "docs": [
+              "`FeedId` but avoid the type alias because of compatibility issues with Anchor's `idl-build` feature."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "price",
+            "type": "i64"
+          },
+          {
+            "name": "conf",
+            "type": "u64"
+          },
+          {
+            "name": "exponent",
+            "type": "i32"
+          },
+          {
+            "name": "publish_time",
+            "docs": [
+              "The timestamp of this price update in seconds"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "prev_publish_time",
+            "docs": [
+              "The timestamp of the previous price update. This field is intended to allow users to",
+              "identify the single unique price update for any moment in time:",
+              "for any time t, the unique update is the one such that prev_publish_time < t <= publish_time.",
+              "",
+              "Note that there may not be such an update while we are migrating to the new message-sending logic,",
+              "as some price updates on pythnet may not be sent to other chains (because the message-sending",
+              "logic may not have triggered). We can solve this problem by making the message-sending mandatory",
+              "(which we can do once publishers have migrated over).",
+              "",
+              "Additionally, this field may be equal to publish_time if the message is sent on a slot where",
+              "where the aggregation was unsuccesful. This problem will go away once all publishers have",
+              "migrated over to a recent version of pyth-agent."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "ema_price",
+            "type": "i64"
+          },
+          {
+            "name": "ema_conf",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PriceUpdateV2",
+      "docs": [
+        "A price update account. This account is used by the Pyth Receiver program to store a verified price update from a Pyth price feed.",
+        "It contains:",
+        "- `write_authority`: The write authority for this account. This authority can close this account to reclaim rent or update the account to contain a different price update.",
+        "- `verification_level`: The [`VerificationLevel`] of this price update. This represents how many Wormhole guardian signatures have been verified for this price update.",
+        "- `price_message`: The actual price update.",
+        "- `posted_slot`: The slot at which this price update was posted."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "write_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "verification_level",
+            "type": {
+              "defined": {
+                "name": "VerificationLevel"
+              }
+            }
+          },
+          {
+            "name": "price_message",
+            "type": {
+              "defined": {
+                "name": "PriceFeedMessage"
+              }
+            }
+          },
+          {
+            "name": "posted_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PurchaseEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "phase",
+            "type": "u8"
+          },
+          {
+            "name": "tokens_purchased",
+            "docs": [
+              "Purchased token quantity (9 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "usd_value",
+            "docs": [
+              "USD equivalent paid (6 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pay_option",
+            "type": {
+              "defined": {
+                "name": "PayOption"
+              }
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SaleConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "phase",
+            "type": "u8"
+          },
+          {
+            "name": "usdc_price_per_token",
+            "type": "u64"
+          },
+          {
+            "name": "usdt_price_per_token",
+            "type": "u64"
+          },
+          {
+            "name": "allocation",
+            "type": "u64"
+          },
+          {
+            "name": "target_raise",
+            "type": "u64"
+          },
+          {
+            "name": "max_contribution_per_wallet",
+            "type": "u64"
+          },
+          {
+            "name": "min_contribution_per_wallet",
+            "type": "u64"
+          },
+          {
+            "name": "tokens_sold",
+            "type": "u64"
+          },
+          {
+            "name": "is_active",
+            "type": "bool"
+          },
+          {
+            "name": "start_time",
+            "type": "i64"
+          },
+          {
+            "name": "end_time",
+            "type": "i64"
+          },
+          {
+            "name": "available_tokens",
+            "type": {
+              "array": [
+                "pubkey",
+                2
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "SaleEndedEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "total_raised",
+            "docs": [
+              "Total tokens raised/sold (9 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_raised_usd",
+            "docs": [
+              "Total USD value raised (6 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SalePhaseConfiguredEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "phase",
+            "type": "u8"
+          },
+          {
+            "name": "allocation",
+            "type": "u64"
+          },
+          {
+            "name": "usdc_price_per_token",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TokenClaimedEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "participant",
+            "docs": [
+              "The participant who claimed tokens"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "tokens_claimed",
+            "docs": [
+              "Amount of tokens claimed (9 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "remaining_tokens",
+            "docs": [
+              "Remaining unclaimed tokens (9 decimals)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TreasuryTransferEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "purpose",
+            "type": "string"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VerificationLevel",
+      "docs": [
+        "Pyth price updates are bridged to all blockchains via Wormhole.",
+        "Using the price updates on another chain requires verifying the signatures of the Wormhole guardians.",
+        "The usual process is to check the signatures for two thirds of the total number of guardians, but this can be cumbersome on Solana because of the transaction size limits,",
+        "so we also allow for partial verification.",
+        "",
+        "This enum represents how much a price update has been verified:",
+        "- If `Full`, we have verified the signatures for two thirds of the current guardians.",
+        "- If `Partial`, only `num_signatures` guardian signatures have been checked.",
+        "",
+        "# Warning",
+        "Using partially verified price updates is dangerous, as it lowers the threshold of guardians that need to collude to produce a malicious price update."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Partial",
+            "fields": [
+              {
+                "name": "num_signatures",
+                "type": "u8"
+              }
+            ]
+          },
+          {
+            "name": "Full"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VestingDistributionEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "beneficiary",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VestingSchedule",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "beneficiary",
+            "type": "pubkey"
+          },
+          {
+            "name": "total_amount",
+            "type": "u64"
+          },
+          {
+            "name": "schedule_type",
+            "type": {
+              "defined": {
+                "name": "VestingType"
+              }
+            }
+          },
+          {
+            "name": "start_time",
+            "type": "i64"
+          },
+          {
+            "name": "cliff_end_time",
+            "type": "i64"
+          },
+          {
+            "name": "vesting_end_time",
+            "type": "i64"
+          },
+          {
+            "name": "claimed_amount",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VestingType",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Team"
+          },
+          {
+            "name": "EarlyContributor"
+          },
+          {
+            "name": "Strategic"
+          },
+          {
+            "name": "Participant"
+          },
+          {
+            "name": "ImmediateRelease"
+          }
+        ]
+      }
+    }
+  ]
+}

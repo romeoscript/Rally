@@ -1,0 +1,121 @@
+# ====================
+# RALLYPOINT WEBSITE ENVIRONMENT CONFIGURATION
+# Copy this content to .env.local and fill in your actual values
+# ====================
+
+# ====================
+# CORE AUTHENTICATION & DATABASE
+# ====================
+BETTER_AUTH_SECRET="your-super-secure-secret-key-at-least-32-characters-long-change-this-in-production"
+BETTER_AUTH_URL="https://yourdomain.com"
+DATABASE_URL="postgresql://username:password@localhost:5432/rallypoint"
+DATABASE_DIRECT_URL="postgresql://username:password@localhost:5432/rallypoint"
+
+# ====================
+# OAUTH CONFIGURATION
+# ====================
+GOOGLE_CLIENT_ID="your-google-client-id"
+GOOGLE_CLIENT_SECRET="your-google-client-secret"
+
+# ====================
+# EMAIL CONFIGURATION
+# ====================
+RESEND_API_KEY="your-resend-api-key"
+EMAIL_FROM="noreply@yourdomain.com"
+
+# ====================
+# SECURITY & PROTECTION
+# ====================
+# Cloudflare Turnstile
+NEXT_PUBLIC_TURNSTILE_SITE_KEY="your-turnstile-site-key"
+TURNSTILE_SECRET_KEY="your-turnstile-secret-key"
+
+# FingerprintJS (Optional - for enhanced security)
+NEXT_PUBLIC_ENABLE_FINGERPRINT_VALIDATION="true"
+NEXT_PUBLIC_FINGERPRINT_API_KEY="your-fingerprintjs-api-key"
+
+# ====================
+# SOLANA BLOCKCHAIN CONFIGURATION
+# ====================
+# Solana Network (devnet for development, mainnet for production)
+NEXT_PUBLIC_SOLANA_CLUSTER="devnet"
+NEXT_PUBLIC_SOLANA_RPC_URL="https://api.devnet.solana.com"
+
+# Token Mint Addresses
+NEXT_PUBLIC_TOKEN_MINT_ADDRESS="11111111111111111111111111111111"
+NEXT_PUBLIC_MAINNET_RPT_MINT="11111111111111111111111111111111"
+
+# Donation Wallet
+NEXT_PUBLIC_DONATION_SOL_ADDRESS="YourSolanaAddressHere"
+
+# ====================
+# WALLET INTEGRATION
+# ====================
+# Reown (WalletConnect) Project ID
+NEXT_PUBLIC_REOWN_PROJECT_ID="your-reown-project-id"
+
+# ====================
+# APPLICATION URLs
+# ====================
+# Base URLs
+NEXT_PUBLIC_APP_URL="https://yourdomain.com"
+NEXT_PUBLIC_BETTER_AUTH_URL="https://yourdomain.com"
+NEXT_PUBLIC_BASE_URL="https://yourdomain.com"
+
+# Social Media & External Links
+NEXT_PUBLIC_RPT_BUY_URL="/dashboard"
+NEXT_PUBLIC_SOCIAL_TWITTER_URL="https://twitter.com/rallybt"
+NEXT_PUBLIC_SOCIAL_TELEGRAM_URL="https://t.me/rallyenglish"
+
+# ====================
+# CONTEST CONFIGURATION
+# ====================
+# Story Contest (Optional)
+STORY_CONTEST_EDIT_DEADLINE_ISO="2024-12-31T23:59:59.000Z"
+
+# ====================
+# SECURITY CONFIGURATION
+# ====================
+# Session Security
+SESSION_MAX_AGE="86400"          # 24 hours
+SESSION_UPDATE_AGE="86400"       # Update session every 24 hours
+INACTIVITY_TIMEOUT="7200"        # 2 hours of inactivity
+
+# Security Headers
+ENABLE_SECURITY_HEADERS="true"
+
+# Rate Limiting
+RATE_LIMIT_WINDOW="60"           # 60 seconds
+RATE_LIMIT_MAX="60"              # 60 requests per minute
+
+# CSRF Protection
+CSRF_SECRET="another-super-secure-secret-for-csrf-protection-change-this"
+
+# ====================
+# ENVIRONMENT
+# ====================
+NODE_ENV="development"
+NEXT_PUBLIC_APP_ENV="development"
+NEXT_PUBLIC_DOMAIN="yourdomain.com"
+
+# ====================
+# SETUP INSTRUCTIONS
+# ====================
+# 1. Copy this content to .env.local
+# 2. Replace all placeholder values with your actual credentials
+# 3. For production, change NODE_ENV and NEXT_PUBLIC_APP_ENV to "production"
+# 4. Update NEXT_PUBLIC_SOLANA_CLUSTER to "mainnet" for production
+# 5. Ensure all secrets are at least 32 characters long
+# 6. Never commit .env.local to version control
+# 7. Use different values for development and production environments
+
+# ====================
+# REQUIRED SERVICES TO SET UP
+# ====================
+# 1. PostgreSQL Database
+# 2. Google OAuth App (for Google sign-in)
+# 3. Resend Account (for email sending)
+# 4. Cloudflare Turnstile (for bot protection)
+# 5. FingerprintJS Account (optional, for enhanced security)
+# 6. Reown/WalletConnect Project (for wallet connections)
+# 7. Solana RPC endpoint (or use public endpoints)

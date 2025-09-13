@@ -1,0 +1,14 @@
+packages:
+  - .
+onlyBuiltDependencies:
+  - '@prisma/client'
+  - '@prisma/engines'
+  - bigint-buffer
+  - blake-hash
+  - bufferutil
+  - prisma
+  - protobufjs
+  - sharp
+  - tiny-secp256k1
+  - usb
+  - utf-8-validate

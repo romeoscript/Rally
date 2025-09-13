@@ -1,0 +1,523 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_DIRECT_URL")
+}
+
+model User {
+  id                      String                   @id @unique
+  email                   String                   @unique
+  name                    String?
+  emailVerified           Boolean                  @default(false)
+  emailVerifiedAt         DateTime?
+  image                   String?
+  onboardingStage         OnboardingStage          @default(CREATE_OR_CONNECT_WALLET)
+  password                String?
+  passwordResetToken      String?
+  passwordResetExpires    DateTime?
+  emailVerificationToken  String?
+  emailVerificationExpires DateTime?
+  lastPasswordChange      DateTime?
+  passwordHistory         String[]                 @default([])
+  phone                   String?
+  ipHash                  String?
+  fingerprint             String?
+  lastLogin               DateTime?                @default(now())
+  referralCode            String?                  @unique
+  languagePreference      String                   @default("en")
+  status                  UserStatus               @default(PENDING)
+  walletAddress           String?                  @unique
+  walletType              WalletType?              @default(EXTERNAL)
+  bonusBalance            Decimal                  @default(0.0) @db.Decimal(36, 18)
+  rptBalance              Decimal                  @default(0.0) @db.Decimal(36, 18)
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  role                    String?
+  banned                  Boolean?
+  banReason               String?
+  banExpires              DateTime?
+  communityRewards        Decimal                  @default(0.0) @db.Decimal(36, 18)
+  lastActivity            DateTime?                @default(now())
+  lockedUntil             DateTime?
+  loginAttempts           Int                      @default(0)
+  backupCodes             String[]
+  complianceFlags         String[]
+  kycStatus               String?                  @default("pending")
+  kycVerified             Boolean                  @default(false)
+  riskLevel               String?                  @default("low")
+  riskScore               Decimal?                 @db.Decimal(5, 4)
+  totalInvested           Decimal                  @default(0.0) @db.Decimal(36, 18)
+  trustedIPs              String[]
+  twoFactorEnabled        Boolean                  @default(false)
+  twoFactorSecret         String?
+  analytics               Analytics[]
+  bonusWithdrawalRequests BonusWithdrawalRequest[]
+  errorLogs               ErrorLog[]
+  geoDistributions        GeoDistribution[]
+  purchases               Purchase[]
+  referredBy              Referral?                @relation("ReferredUser")
+  referrals               Referral[]               @relation("Referrer")
+  referralStats           ReferralStats?           @relation("UserReferralStats")
+  snapshots               Snapshot[]
+  transactions            Transaction[]
+  accounts                Account[]
+  communityRewardHistory  CommunityReward[]
+  sessions                Session[]
+  storyContestSubmission  StoryContestSubmission?
+
+  @@index([email])
+  @@index([walletAddress])
+  @@index([status, banned])
+  @@index([riskLevel])
+  @@index([totalInvested])
+  @@index([lastActivity])
+  @@index([referralCode])
+  @@index([fingerprint])
+  @@index([kycStatus])
+  @@map("User")
+}
+
+model Transaction {
+  id               String            @id @default(uuid())
+  UserId           String
+  walletAddress    String?
+  txHash           String            @unique
+  tokenType        String
+  amount           Decimal           @db.Decimal(36, 18)
+  transactionType  String
+  status           TransactionStatus @default(PENDING)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  blockNumber      BigInt?
+  complianceStatus String?           @default("pending")
+  confirmations    Int?              @default(0)
+  ipHash           String?
+  riskReason       String?
+  riskScore        Decimal?          @db.Decimal(5, 4)
+  User             User              @relation(fields: [UserId], references: [id], onDelete: Cascade)
+
+  @@index([UserId])
+  @@index([walletAddress])
+  @@index([txHash])
+  @@index([status])
+  @@index([riskScore])
+  @@index([complianceStatus])
+  @@map("Transaction")
+}
+
+model Purchase {
+  id                   String    @id @default(uuid())
+  UserId               String
+  walletAddress        String
+  tokenAmount          Decimal   @db.Decimal(36, 18)
+  paymentToken         String
+  paymentAmount        Decimal   @db.Decimal(36, 18)
+  phase                Int
+  txHash               String    @unique
+  awaitingDistribution Boolean   @default(false)
+  refundable           Boolean   @default(false)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  complianceApproved   Boolean   @default(false)
+  distributed          Boolean   @default(false)
+  distributedAt        DateTime?
+  kycVerified          Boolean   @default(false)
+  usdValue             Decimal?  @db.Decimal(18, 8)
+  User                 User      @relation(fields: [UserId], references: [id], onDelete: Cascade)
+
+  @@index([UserId])
+  @@index([walletAddress])
+  @@index([txHash])
+  @@index([phase])
+  @@index([distributed])
+  @@index([complianceApproved])
+  @@map("Purchase")
+}
+
+model CommunityReward {
+  id        String   @id @default(uuid())
+  userId    String
+  amount    Decimal  @db.Decimal(18, 8)
+  reason    String
+  awardedBy String
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("community_rewards")
+}
+
+model StoryContestSubmission {
+  id             String           @id @default(uuid())
+  userId         String           @unique
+  email          String
+  storyTitle     String
+  storyText      String
+  country        String
+  twitterHandle  String
+  telegramHandle String
+  retweetUrl     String?
+  status         SubmissionStatus @default(draft)
+  submittedAt    DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  usdtAddress    String?
+  postVideoLink  String?
+  moderatedAt    DateTime?
+  moderatedBy    String?
+  wordCount      Int?
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@index([submittedAt])
+  @@map("story_contest_submissions")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime
+  updatedAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  deviceId  String?
+  isActive  Boolean  @default(true)
+  country   String?
+  city      String?
+  isMobile  Boolean  @default(false)
+  deviceFingerprint String?
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+  @@index([isActive])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime
+  updatedAt             DateTime
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([accountId, providerId])
+  @@map("account")
+}
+
+model GeoDistribution {
+  id        String   @id @default(uuid())
+  UserId    String?
+  country   String?
+  region    String?
+  city      String?
+  ipHash    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  User      User?    @relation(fields: [UserId], references: [id], onDelete: Cascade)
+
+  @@index([UserId])
+  @@index([country])
+  @@index([ipHash])
+  @@map("GeoDistribution")
+}
+
+model Referral {
+  id                    String    @id @default(uuid())
+  referrerId            String
+  referredUserId        String?   @unique
+  referralCode          String
+  referralLink          String
+  qualified             Boolean   @default(false)
+  bonusAmount           Decimal   @default(0.0) @db.Decimal(18, 8)
+  bonusDistributed      Boolean   @default(false)
+  bonusDistributionDate DateTime?
+  fingerprint           String?
+  ipHash                String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  totalUSDTSpent        Decimal   @default(0.0) @db.Decimal(18, 8)
+  referredUser          User?     @relation("ReferredUser", fields: [referredUserId], references: [id], onDelete: Cascade)
+  referrer              User      @relation("Referrer", fields: [referrerId], references: [id], onDelete: Cascade)
+
+  @@index([referrerId])
+  @@index([referredUserId])
+  @@index([referralCode])
+  @@index([referralLink])
+  @@index([qualified])
+  @@index([createdAt])
+  @@map("Referral")
+}
+
+model Snapshot {
+  id             String   @id @default(uuid())
+  UserId         String
+  walletAddress  String
+  balance        Decimal  @db.Decimal(36, 18)
+  stillHolding   Boolean  @default(false)
+  referralStatus String   @default("pending")
+  snapshotDate   DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  User           User     @relation(fields: [UserId], references: [id], onDelete: Cascade)
+
+  @@index([UserId])
+  @@index([walletAddress])
+  @@index([snapshotDate])
+  @@map("Snapshot")
+}
+
+model Settings {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       Json
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([key])
+  @@map("Settings")
+}
+
+model Analytics {
+  id          String   @id @default(uuid())
+  UserId      String?
+  eventType   String
+  eventData   Json?
+  fingerprint String?
+  ipHash      String?
+  createdAt   DateTime @default(now())
+  User        User?    @relation(fields: [UserId], references: [id], onDelete: Cascade)
+
+  @@index([UserId])
+  @@index([eventType])
+  @@index([createdAt])
+  @@map("Analytics")
+}
+
+model ErrorLog {
+  id        String   @id @default(uuid())
+  UserId    String?
+  message   String
+  stack     String?
+  context   String
+  createdAt DateTime @default(now())
+  User      User?    @relation(fields: [UserId], references: [id], onDelete: Cascade)
+
+  @@index([UserId])
+  @@index([createdAt])
+  @@map("ErrorLog")
+}
+
+model ReferralStats {
+  id                 String   @id @default(uuid())
+  UserId             String   @unique
+  email              String   @unique
+  walletAddress      String?
+  totalReferrals     Int      @default(0)
+  qualifiedReferrals Int      @default(0)
+  bonusAmount        Decimal  @default(0.0) @db.Decimal(18, 8)
+  rank               Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  User               User     @relation("UserReferralStats", fields: [UserId], references: [id], onDelete: Cascade)
+
+  @@index([UserId])
+  @@index([rank])
+  @@index([email])
+  @@map("ReferralStats")
+}
+
+model BonusWithdrawalRequest {
+  id             String                @id @default(uuid())
+  UserId         String
+  amount         Decimal               @db.Decimal(18, 8)
+  walletAddress  String
+  status         BonusWithdrawalStatus @default(PENDING)
+  txHash         String?               @unique
+  reason         String?
+  approvedById   String?
+  approvedBy     String?
+  approvedAt     DateTime?
+  rejectedReason String?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  User           User                  @relation(fields: [UserId], references: [id], onDelete: Cascade)
+
+  @@index([UserId])
+  @@index([walletAddress])
+  @@index([txHash])
+  @@map("BonusWithdrawalRequest")
+}
+
+model BlockedCountry {
+  id        String   @id @default(uuid())
+  name      String
+  code      String   @unique
+  flag      String
+  continent String
+  reason    String?
+  blockedAt DateTime @default(now())
+  blockedBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([code])
+  @@index([blockedAt])
+  @@map("blocked_country")
+}
+
+model SiteVisitor {
+  id             String   @id @default(cuid())
+  referrer       String?
+  userAgent      String?
+  deviceType     String?
+  ipAddress      String
+  browserName    String?
+  browserVersion String?
+  osName         String?
+  osVersion      String?
+  timestamp      DateTime @default(now())
+  country        String?
+  city           String?
+  region         String?
+  source         String?
+  medium         String?
+  campaign       String?
+  term           String?
+  content        String?
+  gclid          String?
+  fbclid         String?
+  ttclid         String?
+  referralCode   String?
+  utmParams      Json?
+  pageUrl        String?
+
+  @@index([timestamp])
+  @@index([country])
+  @@index([referralCode])
+  @@index([source])
+  @@map("site_visitors")
+}
+
+model verification {
+  id         String    @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime?
+  updatedAt  DateTime?
+}
+
+enum AdminStatus {
+  ACTIVE
+  SUSPENDED
+  BANNED
+  PENDING
+}
+
+enum ReferralStatus {
+  PENDING
+  ACTIVE
+}
+
+enum UserStatus {
+  ACTIVE
+  BANNED
+  PENDING
+}
+
+enum TransactionStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  PROCESSING
+  COMPLETED
+  CANCELLED
+  REFUNDED
+}
+
+enum OnboardingStage {
+  CREATE_OR_CONNECT_WALLET
+  COMPLETED
+  VERIFY_EMAIL
+  COMPLETE_PROFILE
+  REFERRAL_SETUP
+  FINISHED
+}
+
+enum BonusWithdrawalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum WalletType {
+  SELF_CREATED
+  EXTERNAL
+  CUSTODIAL
+  HARDWARE
+  MULTISIG
+}
+
+enum SubmissionStatus {
+  draft
+  submitted
+  locked
+  approved
+  rejected
+  under_review
+}
+
+model LoginAttempt {
+  id        String   @id @default(uuid())
+  email     String?
+  ipAddress String
+  userAgent String?
+  success   Boolean
+  reason    String?
+  createdAt DateTime @default(now())
+
+  @@index([email])
+  @@index([ipAddress])
+  @@index([createdAt])
+  @@map("login_attempts")
+}
+
+model SecurityEvent {
+  id          String   @id @default(uuid())
+  userId      String?
+  eventType   String
+  ipAddress   String?
+  userAgent   String?
+  details     Json?
+  riskScore   Decimal? @db.Decimal(5, 4)
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+  @@index([eventType])
+  @@index([createdAt])
+  @@map("security_events")
+}
